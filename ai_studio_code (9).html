@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebiyu Daniel Realty & Auto - Premium Property & Vehicle Sourcing Ethiopia</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Design Tokens & Colors */
+        :root {
+            --primary: #0f172a; /* Sophisticated Dark Blue/Gray */
+            --accent-gold: #d97706; /* Traditional Ethiopian Gold */
+            --accent-green: #059669; /* Traditional Ethiopian Green */
+            --whatsapp-green: #25d366; /* Official WhatsApp Green */
+            --light-bg: #f8fafc; /* Very light, clean slate background */
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            
+            /* Softer, more elegant shadows to blend with white space */
+            --shadow-subtle: 0 4px 30px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8; /* Generous vertical white space for text */
+            letter-spacing: -0.01em;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Subtle Ethiopian Flag Top Stripe */
+        .national-stripe {
+            height: 5px;
+            width: 100%;
+            display: flex;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+        }
+        .stripe-green { flex: 1; background-color: #219653; }
+        .stripe-yellow { flex: 1; background-color: #F2C94C; }
+        .stripe-red { flex: 1; background-color: #EB5757; }
+
+        /* Navigation Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span.country {
+            font-size: 0.75rem;
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section with Vast Negative Space */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            padding: 10rem 2rem; /* Massive vertical padding for breathing room */
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-welcome {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 3.5rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.1rem 2.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(217, 119, 6, 0.25);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.15);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe5d;
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Section Layouts with Premium Spacing */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        .section-title span {
+            color: var(--accent-gold);
+            font-weight: 400;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-green);
+            margin: 18px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Profile Layout */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 6rem;
+            background-color: var(--white);
+            padding: 4rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                padding: 2.5rem;
+            }
+        }
+
+        .profile-photo-wrapper {
+            text-align: center;
+        }
+
+        .profile-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #f8fafc;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .profile-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            background-color: #f0fdf4;
+            color: var(--accent-green);
+            padding: 0.4rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .profile-info p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* Why Work With Me (Trust Section) */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .trust-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-subtle);
+            border-top: 3px solid var(--accent-green);
+            transition: var(--transition);
+        }
+
+        .trust-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .trust-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .trust-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Grid Layout for Houses and Cars */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3.5rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card-body {
+            padding: 2.5rem;
+        }
+
+        .card-tag {
+            background-color: #fffbeb;
+            color: var(--accent-gold);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Contact Section Grid */
+        .contact-section {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 5rem;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        @media (max-width: 768px) {
+            .contact-section {
+                padding: 3rem 2rem;
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 5rem;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .contact-details h4 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details p.intro {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item .label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item .val {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .contact-item a.val:hover {
+            color: var(--accent-gold);
+        }
+
+        .hospitality-banner {
+            margin-top: 3rem;
+            background-color: #fafbfc;
+            padding: 2rem;
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 6px;
+        }
+
+        .hospitality-banner p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Beautifully Spaced Form inputs */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background-color: #fafbfc;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+            background-color: var(--white);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        footer p.footer-tag {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Social Media Icons Styling */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border: 1px solid #334155;
+            border-radius: 4px;
+        }
+
+        .social-link:hover {
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        footer p.copyright {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Subtle Ethiopian Flag Strip -->
+    <div class="national-stripe">
+        <div class="stripe-green"></div>
+        <div class="stripe-yellow"></div>
+        <div class="stripe-red"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                Nebiyu Daniel <span class="country">REALTY & AUTO</span>
+            </div>
+            <nav>
+                <a href="#about">Profile</a>
+                <a href="#trust">Why Work With Me</a>
+                <a href="#listings">Catalog</a>
+                <a href="#contact">Leave Message</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Spacious Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-welcome">እንኳን ደህና መጡ • Welcome</div>
+            <h1>Premium Property & Vehicle Sourcing in Ethiopia</h1>
+            <p>We locate vetted residential homes, commercial opportunities, and high-performance vehicles for diaspora and local clients with complete transparency.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn">Send an Inquiry</a>
+                <a href="https://wa.me/251955340321" target="_blank" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Overview with Your Image -->
+    <section id="about">
+        <h2 class="section-title">Your Sourcing <span>Partner in Addis</span></h2>
+        <div class="profile-container">
+            <!-- Left Side: Profile Photo -->
+            <div class="profile-photo-wrapper">
+                <img src="my-photo.jpg" alt="Nebiyu Daniel Yeshitila" class="profile-photo">
+                <h3>Nebiyu Daniel</h3>
+                <span class="badge">Founder & Lead Broker</span>
+            </div>
+            
+            <!-- Right Side: Details -->
+            <div class="profile-info">
+                <h3>Vetted Services & Local Safety</h3>
+                <p>Finding assets from abroad can feel highly stressful. Based directly in <strong>Ayer Tena, Addis Ababa</strong>, Nebiyu Daniel Realty & Auto is designed to bridge the trust gap.</p>
+                <p>We work directly on your behalf to inspect physical spaces, audit engine health for imported vehicles, and verify legal ownership documentation prior to any exchange of funds. Our standard ensures that your investment remains safe and secure.</p>
+                <p>Whether you require a modern villa in Bole, a clean family sedan, or long-term commercial leases, we source properties that match your standards without hidden premiums.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work With Me (Trust Section) -->
+    <section id="trust">
+        <h2 class="section-title">Why Work <span>With Me?</span></h2>
+        <div class="trust-grid">
+            
+            <div class="trust-card" style="border-top-color: var(--accent-gold);">
+                <h4>Transparent 2% Fee</h4>
+                <p>We believe in honest, upfront pricing. A standard 2% brokerage service fee applies to all finalized purchase or rental transactions.</p>
+            </div>
+
+            <div class="trust-card">
+                <h4>Local Verification</h4>
+                <p>Every home and commercial listing is physically visited and verified on-site to confirm utilities, finish quality, and security.</p>
+            </div>
+
+            <div class="trust-card">
+                <h4>Vehicle Inspections</h4>
+                <p>Custom vehicle auditing, checking engine health, paint status, and legal import compliance to safeguard your investment.</p>
+            </div>
+
+            <div class="trust-card">
+                <h4>Negotiation Support</h4>
+                <p>We eliminate inflated broker prices to secure local-market pricing directly from owners and verified developers.</p>
+            </div>
+
+            <div class="trust-card">
+                <h4>Document Audits</h4>
+                <p>Thorough legal deed, leasehold title, and paperwork checks to make sure your transfer process remains entirely valid.</p>
+            </div>
+
+            <div class="trust-card">
+                <h4>Diaspora Support</h4>
+                <p>Specially customized process handling for clients living in North America, Europe, and the Middle East looking to secure assets in Ethiopia.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Catalog Showcase -->
+    <section id="listings" style="background-color: #fafbfc; max-width: 100%; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9;">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="section-title">Example <span>Offerings in Addis Ababa</span></h2>
+            
+            <h3 style="margin-bottom: 2.5rem; color: var(--primary); font-size: 1.4rem;">Real Estate Sourcing</h3>
+            <div class="grid" style="margin-bottom: 5rem;">
+                <!-- House 1 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Bole Apartment" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">For Rent / Sale</span>
+                        <h4 class="card-title">Modern Apartment in Bole</h4>
+                        <p class="card-text">Premium build featuring complete backup generators, dedicated security, large water reserves, and elevator access.</p>
+                    </div>
+                </div>
+
+                <!-- House 2 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Ayer Tena Villa" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">For Sale</span>
+                        <h4 class="card-title">Family Villa in Ayer Tena</h4>
+                        <p class="card-text">Vast compound layout featuring contemporary fittings, parking garage, and situated in a quiet residential zone.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 2.5rem; color: var(--primary); font-size: 1.4rem;">Vehicle Sourcing</h3>
+            <div class="grid">
+                <!-- Vehicle 1 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80" alt="Toyota RAV4" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Import Sourcing</span>
+                        <h4 class="card-title">Toyota RAV4 Hybrid</h4>
+                        <p class="card-text">Excellent fuel performance, minimal mileage, high-clearance suspension perfect for city and highway transit.</p>
+                    </div>
+                </div>
+
+                <!-- Vehicle 2 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80" alt="Suzuki Dzire" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">Import Sourcing</span>
+                        <h4 class="card-title">Suzuki Dzire</h4>
+                        <p class="card-text">Extremely clean, modern dashboard electronics, highly economical option for daily city driving.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact">
+        <div class="contact-section">
+            <h2 class="section-title">Leave A <span>Message / Request</span></h2>
+            <div class="contact-grid">
+                
+                <!-- Info Column -->
+                <div class="contact-details">
+                    <h4>Direct Contact</h4>
+                    <p class="intro">Leave your specifications in the form, or reach out directly via WhatsApp to coordinate your search.</p>
+                    
+                    <div class="contact-item">
+                        <span class="label">Email Address</span>
+                        <a href="mailto:nebiyudanielproperty@gmail.com" class="val">nebiyudanielproperty@gmail.com</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <span class="label">Phone / WhatsApp</span>
+                        <a href="https://wa.me/251955340321" target="_blank" class="val" style="color: var(--whatsapp-green); font-weight: 600;">+251 955 340 321 (Click to Chat)</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <span class="label">Primary Location</span>
+                        <span class="val">Ayer Tena, Addis Ababa, Ethiopia</span>
+                    </div>
+
+                    <div class="hospitality-banner">
+                        <p><strong>Pricing & Services:</strong> Please note that a standard 2% brokerage fee applies to all finalized purchase or rental transactions. We specialize in custom-sourcing premium houses and cars based on your requirements.</p>
+                    </div>
+                </div>
+
+                <!-- Formspree Configured Email Form -->
+                <div>
+                    <!-- Instructions: Set up your free key at formspree.io and paste the endpoint URL in action below -->
+                    <form action="https://formspree.io/f/your-formspree-id-here" method="POST">
+                        <div class="form-group">
+                            <label for="form-name">Your Full Name</label>
+                            <input type="text" id="form-name" name="name" class="form-control" placeholder="Abebe Kebede" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-email">Your Email Address</label>
+                            <input type="email" id="form-email" name="email" class="form-control" placeholder="client@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="form-interest">Asset Requirement:</label>
+                            <select id="form-interest" name="requirement" class="form-control">
+                                <option value="Real Estate">Buying Real Estate / House</option>
+                                <option value="Rentals">Renting a House / Apartment</option>
+                                <option value="Vehicles">Sourcing a Vehicle (Car)</option>
+                                <option value="Other">Other Custom Assets</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-message">Detailed Requirements (Budget, Target Location, Specifications)</label>
+                            <textarea id="form-message" name="message" class="form-control" rows="6" placeholder="Describe what you want to find..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Send Request Email</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Spaced Footer -->
+    <footer>
+        <p class="footer-tag">እንኳን ደህና መጡ • Addis Ababa, Ethiopia</p>
+        
+        <!-- Social Channels -->
+        <div class="social-links">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Telegram</a>
+            <a href="#" class="social-link">LinkedIn</a>
+            <a href="#" class="social-link">TikTok</a>
+        </div>
+
+        <p class="copyright">&copy; 2026 Nebiyu Daniel Realty & Auto. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
